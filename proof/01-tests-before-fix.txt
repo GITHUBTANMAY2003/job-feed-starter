@@ -1,0 +1,37 @@
+FFF                                                                      [100%]
+=================================== FAILURES ===================================
+________________________ test_city_aliases_ignore_case _________________________
+
+    def test_city_aliases_ignore_case():
+        assert normalize_city("bangalore") == "Bengaluru"
+>       assert normalize_city("Bangalore") == "Bengaluru"
+E       AssertionError: assert 'Bangalore' == 'Bengaluru'
+E         
+E         - Bengaluru
+E         + Bangalore
+
+tests/test_feed.py:5: AssertionError
+____________________ test_min_years_takes_the_lowest_number ____________________
+
+    def test_min_years_takes_the_lowest_number():
+>       assert min_years("0-2 yrs") == 0
+E       AssertionError: assert 2 == 0
+E        +  where 2 = min_years('0-2 yrs')
+
+tests/test_feed.py:9: AssertionError
+_________________ test_dedupe_ignores_case_and_tracking_params _________________
+
+    def test_dedupe_ignores_case_and_tracking_params():
+        a = {"company": "Acme Labs", "title": "Data Analyst", "city": "Pune", "url": "https://x/1"}
+        b = {"company": "Acme Labs", "title": "DATA ANALYST", "city": "pune", "url": "https://x/1?utm_source=feed"}
+>       assert len(dedupe([a, b])) == 1
+E       AssertionError: assert 2 == 1
+E        +  where 2 = len([{'city': 'Pune', 'company': 'Acme Labs', 'title': 'Data Analyst', 'url': 'https://x/1'}, {'city': 'pune', 'company': 'Acme Labs', 'title': 'DATA ANALYST', 'url': 'https://x/1?utm_source=feed'}])
+E        +    where [{'city': 'Pune', 'company': 'Acme Labs', 'title': 'Data Analyst', 'url': 'https://x/1'}, {'city': 'pune', 'company': 'Acme Labs', 'title': 'DATA ANALYST', 'url': 'https://x/1?utm_source=feed'}] = dedupe([{'city': 'Pune', 'company': 'Acme Labs', 'title': 'Data Analyst', 'url': 'https://x/1'}, {'city': 'pune', 'company': 'Acme Labs', 'title': 'DATA ANALYST', 'url': 'https://x/1?utm_source=feed'}])
+
+tests/test_feed.py:16: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_feed.py::test_city_aliases_ignore_case - AssertionError: as...
+FAILED tests/test_feed.py::test_min_years_takes_the_lowest_number - Assertion...
+FAILED tests/test_feed.py::test_dedupe_ignores_case_and_tracking_params - Ass...
+3 failed in 0.02s
